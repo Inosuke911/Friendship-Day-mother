@@ -1,0 +1,700 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+
+}
+
+
+html,body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+}
+
+
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+
+    background:
+
+    linear-gradient(
+    120deg,
+    #3b003b,
+    #800080,
+    #ff69b4,
+    #ffb6c1
+    );
+
+
+    background-size:300% 300%;
+
+    animation:bgMove 12s infinite;
+
+}
+
+
+
+
+
+@keyframes bgMove{
+
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* Main Container */
+
+
+.container{
+
+
+    width:min(92%,700px);
+
+
+    max-height:95vh;
+
+
+    overflow-y:auto;
+
+
+    padding:35px;
+
+
+    text-align:center;
+
+
+
+    background:
+
+    rgba(255,255,255,.15);
+
+
+
+    backdrop-filter:blur(15px);
+
+
+
+    border-radius:30px;
+
+
+
+    box-shadow:
+
+    0 0 40px pink;
+
+
+
+    color:white;
+
+
+    z-index:10;
+
+
+}
+
+
+
+
+
+
+
+h1{
+
+
+    font-size:clamp(35px,5vw,55px);
+
+
+
+    text-shadow:
+
+
+    0 0 20px pink;
+
+
+}
+
+
+
+
+
+
+#typing{
+
+
+    margin-top:15px;
+
+
+    font-size:25px;
+
+
+}
+
+
+
+
+
+
+
+/* Mother Message */
+
+
+.mother-message{
+
+
+    margin-top:25px;
+
+
+    padding:20px;
+
+
+
+    background:
+
+    rgba(255,255,255,.2);
+
+
+
+    border-radius:20px;
+
+
+
+}
+
+
+
+.mother-message h3{
+
+
+    font-size:28px;
+
+
+}
+
+
+
+.mother-message p{
+
+
+    margin-top:15px;
+
+
+    line-height:1.7;
+
+
+}
+
+
+
+
+
+
+
+button{
+
+
+    margin-top:20px;
+
+
+    padding:14px 30px;
+
+
+    border:none;
+
+
+    border-radius:30px;
+
+
+
+    cursor:pointer;
+
+
+    background:
+
+
+    linear-gradient(
+    90deg,
+    #ff1493,
+    #ff69b4
+    );
+
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    box-shadow:
+
+
+    0 0 20px pink;
+
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+button:hover{
+
+
+    transform:scale(1.08);
+
+
+}
+
+
+
+
+
+
+
+/* Letter */
+
+
+#letter{
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+    background:
+
+    rgba(0,0,0,.7);
+
+
+
+    opacity:0;
+
+
+    pointer-events:none;
+
+
+    transition:.5s;
+
+
+    z-index:50;
+
+
+
+}
+
+
+
+
+
+#letter.show{
+
+
+    opacity:1;
+
+
+    pointer-events:auto;
+
+
+}
+
+
+
+
+
+
+
+.paper{
+
+
+    width:min(90%,450px);
+
+
+
+    padding:35px;
+
+
+
+    background:white;
+
+
+
+    color:#333;
+
+
+
+    border-radius:20px;
+
+
+
+    transform:scale(.5);
+
+
+
+    transition:.5s;
+
+
+
+    box-shadow:
+
+    0 0 40px pink;
+
+
+
+}
+
+
+
+
+
+
+#letter.show .paper{
+
+
+    transform:scale(1);
+
+
+}
+
+
+
+
+
+
+
+
+
+/* Game */
+
+
+.game{
+
+
+    margin-top:35px;
+
+
+}
+
+
+
+.game h2{
+
+
+    font-size:32px;
+
+
+}
+
+
+
+
+
+#turn{
+
+
+    margin-top:10px;
+
+
+}
+
+
+
+
+
+
+.board{
+
+
+    margin:25px auto;
+
+
+
+    width:300px;
+
+
+
+    height:300px;
+
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+
+    gap:8px;
+
+
+
+}
+
+
+
+
+
+
+.cell{
+
+
+    margin:0;
+
+
+    padding:0;
+
+
+
+    height:95px;
+
+
+
+    font-size:40px;
+
+
+
+    background:white;
+
+
+
+    color:#ff1493;
+
+
+
+    box-shadow:none;
+
+
+}
+
+
+
+
+
+.cell:hover{
+
+
+    background:#ffe4f0;
+
+
+}
+
+
+
+
+
+
+#result{
+
+
+    min-height:30px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* Background Elements */
+
+
+#stars,
+#particles,
+#shooting-stars,
+#hearts,
+#fireworks{
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    overflow:hidden;
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+
+
+
+
+.star{
+
+
+    position:absolute;
+
+
+
+    width:3px;
+
+
+
+    height:3px;
+
+
+
+    background:white;
+
+
+
+    border-radius:50%;
+
+
+
+    animation:blink 2s infinite;
+
+
+
+}
+
+
+
+
+
+@keyframes blink{
+
+
+50%{
+
+opacity:.2;
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* Mobile */
+
+
+@media(max-width:600px){
+
+
+
+.container{
+
+
+    padding:20px;
+
+
+    width:94%;
+
+
+}
+
+
+
+
+
+.board{
+
+
+    width:260px;
+
+
+    height:260px;
+
+
+}
+
+
+
+
+
+.cell{
+
+
+    height:80px;
+
+
+    font-size:32px;
+
+
+}
+
+
+
+
+
+.mother-message h3{
+
+
+    font-size:22px;
+
+
+}
+
+
+}
